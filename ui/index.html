@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: mediastream:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WinnoCam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="cam" viewBox="0 0 24 24"><path d="M4 6.5h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="drop" viewBox="0 0 24 24"><path d="m14 6 3.5-3.5a2.83 2.83 0 0 1 4 4L18 10m-7-6 9 9M13 6 3.5 15.5 2 22l6.5-1.5L18 11M6.5 13h9"/></symbol>
+ <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3.5 3.5 5.5-6 4 4"/></symbol>
+</svg>
+<canvas id="light" aria-hidden="true"></canvas>
+<div id="lamp"></div>
+<div id="preview" hidden><video autoplay muted playsinline></video><i></i></div>
+<main>
+ <section id="prompt" aria-live="polite">
+  <span id="arrow" aria-hidden="true">↑</span>
+  <h1></h1>
+  <p id="detail"></p>
+  <div class="controls" id="actions">
+   <button id="camera" title="Use webcam (V)"><svg><use href="#cam"/></svg><span>Use webcam</span></button>
+   <button id="measure" hidden>Measure now</button>
+   <button id="screen" title="Pick from screen (P)"><svg><use href="#drop"/></svg>Pick from screen</button>
+   <button id="open" title="Open image (I)"><svg><use href="#image"/></svg>Open image</button>
+  </div>
+  <div id="progress" hidden><i></i></div>
+ </section>
+ <div id="result" hidden><button id="value" title="Copy this color"></button><div id="meta"></div></div>
+ <button id="status" title="How it works"></button>
+ <div id="credit"><button id="site" title="WinnoCam on GitHub">Made with ❤️ by <strong>bavanvrmk</strong></button></div>
+</main>
+<nav id="hints">
+ <button id="back"><kbd>esc</kbd><span>Quit</span></button>
+ <button id="colors"><kbd>D</kbd>Your colors</button>
+ <button id="format"><kbd>C</kbd><span>Copy as hex, rgb or oklch</span></button>
+ <button id="help"><kbd>?</kbd>How it works</button>
+ <button id="sound"><kbd>M</kbd><span>Sound on</span></button>
+ <button id="eye"><kbd>E</kbd>Match by eye</button>
+</nav>
+<section class="page" id="deck" hidden>
+ <div id="cards"></div>
+ <div id="guide"><strong></strong><p>Click or ← → to choose　 ·　 Enter copies　 ·　 Delete removes　 ·　 Esc goes back</p></div>
+</section>
+<section class="page" id="how" hidden>
+ <div id="source"></div>
+ <div id="explain">
+ <h2>How it sees color</h2>
+ <div id="tiles">
+  <article><div></div><small>01</small><span></span></article>
+  <article><div></div><small>02</small><span></span></article>
+  <article><div></div><small>03</small><span></span></article>
+ </div>
+ <p id="method"></p>
+ <button class="pill" id="return"><kbd>esc</kbd>Back to measuring</button>
+ <button id="original" title="Original project on GitHub">Based on nocamera by Cody Collier</button>
+ </div>
+</section>
+<section class="page" id="photo" hidden>
+ <canvas id="picture"></canvas>
+ <div class="controls"><button id="cancel" class="pill"><kbd>esc</kbd>Back</button>
+ <span>Click a color to copy it</span><output></output></div>
+</section>
+<section class="page" id="match" hidden>
+ <div id="comparison">
+  <p>Hold the object beside the screen and adjust the color until it matches.</p>
+  <div id="sliders">
+   <label>Hue<output></output><input type="range" min="0" max="359" value="354"></label>
+   <label>Saturation<output></output><input type="range" min="0" max="100" value="68"></label>
+   <label>Lightness<output></output><input type="range" min="0" max="100" value="51"></label>
+  </div>
+  <div class="controls">
+   <button id="discard"><kbd>esc</kbd>Back</button>
+   <output id="matchValue"></output>
+   <button id="useMatch">Use color</button>
+  </div>
+ </div>
+</section>
+<output id="toast" role="status"></output>
+<input hidden type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif,image/avif" id="file">
+<script src="color.js"></script>
+<script src="light.js"></script>
+<script src="sound.js"></script>
+<script src="measure.js"></script><script src="app.js"></script>
+</body>
+</html>

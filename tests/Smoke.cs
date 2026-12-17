@@ -35,6 +35,10 @@ sealed partial class MainWindow
             await SavePreview("start");
             await Check("Sound.on=false;document.querySelector('#help').click();overlay==='how'");
             await SavePreview("how");
+            await Check("commands.licenses();true");
+            await Task.Delay(250);
+            await Check("document.querySelector('#notices').open && ['Cody Collier','bavanvrmk','WebView2-LICENSE.txt','WebView2-NOTICE.txt'].every(t=>document.querySelector('#notices pre').textContent.includes(t))");
+            await Check("document.querySelector('#notices').close();true");
             await Check("closePage();document.querySelector('#screen').click();busy==='desktop'");
             await Task.Delay(400);
             await Check("let frames=0;requestAnimationFrame(function count(){frames++;if(busy==='pour')requestAnimationFrame(count)});busy==='pour'");

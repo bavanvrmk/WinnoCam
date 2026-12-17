@@ -6,7 +6,7 @@ $meta = "$env:WINDIR\System32\WinMetadata"
 $version = '1.0.3650.58'
 $sha = '911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60'
 $cache = ".build\WebView2-$version"
-$out = if ($TestBuild) { '.build\test' } else { 'dist' }
+$out = if ($TestBuild) { '.build\portable-test' } else { 'dist' }
 New-Item -ItemType Directory -Force -Path .build,$out | Out-Null
 if (!(Test-Path "$cache\lib\net462\Microsoft.Web.WebView2.WinForms.dll")) {
     $zip = "$cache.zip"
@@ -19,23 +19,17 @@ if (!(Test-Path "$cache\lib\net462\Microsoft.Web.WebView2.WinForms.dll")) {
 $refs = @("$net\System.Runtime.dll", "$net\System.Runtime.WindowsRuntime.dll",
           "$meta\Windows.Devices.winmd", "$meta\Windows.Foundation.winmd",
           "System.Windows.Forms.dll", "System.Drawing.dll", "System.Web.Extensions.dll")
+$opts = @('/nologo','/optimize+','/platform:x64','/target:winexe','/codepage:65001',"/out:$out\WinnoCam.exe",'/win32manifest:src\app.manifest','/win32icon:src\app.ico')
 foreach ($lib in 'Core','WinForms') {
     $path = "$cache\lib\net462\Microsoft.Web.WebView2.$lib.dll"
-    Copy-Item $path $out -Force
+    $opts += "/resource:$path,Microsoft.Web.WebView2.$lib.dll"
     $refs += $path
 }
-Copy-Item "$cache\runtimes\win-x64\native\WebView2Loader.dll" $out -Force
-Copy-Item "$cache\LICENSE.txt" "$out\WebView2-LICENSE.txt"
-Copy-Item "$cache\NOTICE.txt" "$out\WebView2-NOTICE.txt"
-Copy-Item LICENSE "$out\LICENSE.txt"
-$opts = @('/nologo','/optimize+','/platform:x64','/target:winexe','/codepage:65001',"/out:$out\WinnoCam.exe",'/win32manifest:src\app.manifest','/win32icon:src\app.ico')
+$opts += "/resource:$cache\runtimes\win-x64\native\WebView2Loader.dll,WebView2Loader.dll"
+$opts += '/resource:LICENSE,LICENSE.txt',"/resource:$cache\LICENSE.txt,WebView2-LICENSE.txt","/resource:$cache\NOTICE.txt,WebView2-NOTICE.txt"
 $opts += $refs | ForEach-Object { "/reference:$_" }
 $opts += Get-ChildItem ui -File | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
 if ($TestBuild) { $opts += '/define:TEST','tests\Smoke.cs' }
 & "$net\csc.exe" @opts 'src\*.cs'
 if ($LASTEXITCODE) { throw 'Build failed' }
-if (!$TestBuild) {
-    Copy-Item README.md $out
-    Compress-Archive -Path "$out\*" -DestinationPath 'WinnoCam-windows-x64.zip' -Force
-}
 Write-Host "Built $out\WinnoCam.exe"

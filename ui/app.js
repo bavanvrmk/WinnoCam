@@ -301,7 +301,7 @@ const commands={
   help:()=>page('how'),colors:()=>page('deck'),return:closePage,cancel:closePage,
   format:()=>{fmt=(fmt+1)%3;render();const p=overlay?picks[selected]:chip;if(p) copy(p);else toast(['Hex','RGB','OKLCH'][fmt]+' selected')},
   sound:()=>{Sound.on=!Sound.on;Sound.play('tick');render()},
-  site:()=>bridge('home'),original:()=>bridge('about'),
+  site:()=>bridge('home'),original:()=>bridge('about'),licenses:()=>bridge('licenses'),
   eye:()=>{page('match');matchColor();sliders[0].focus()},
   discard:closePage,useMatch:()=>reveal(matchColor(),'eye'),
   status:()=>meter.stream?camera():page('how'),value:()=>copy(chip)
@@ -309,6 +309,7 @@ const commands={
 for(const [id,fn] of Object.entries(commands)) $('#'+id).onclick=()=>{if(!busy) fn()}
 window.onresize=()=>{if(overlay==='deck') drawDeck()}
 document.onkeydown=e=>{
+  if($('#notices').open) return
   const k=e.key.toLowerCase()
   if(e.altKey || e.repeat && !k.startsWith('arrow')) return
   if(k==='escape') return back()
@@ -372,6 +373,10 @@ function deactivate() {
 window.chrome.webview.addEventListener('message',({data:m})=>{
   switch(m.type) {
     case 'ready': meter.interval=m.interval; render(); break
+    case 'licenses':
+      $('#notices pre').textContent=m.text
+      $('#notices').showModal()
+      break
     case 'sensor': meter.sensor(m); updateStatus(); break
     case 'unavailable': meter.unavailable();break
     case 'authorized': meter.startCamera();break

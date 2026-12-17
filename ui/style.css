@@ -34,8 +34,11 @@ video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1) }
 #credit,#hints { display:flex; align-items:center; position:fixed; bottom:var(--bottom); height:26px; font-size:13px }
 #credit { left:var(--edge); white-space:nowrap }
 #site strong { font-weight:600 }
-#site:hover strong,#original:hover { text-decoration:underline }
-#original { display:block; margin:2vh auto 0; font-size:13px; color:#666 }
+#site:hover strong,#credits button:hover { text-decoration:underline }
+#credits { margin:2vh auto 0; font-size:13px; color:#666 }
+#notices { width:min(740px,92vw); padding:26px; text-align:center; border:none; border-radius:18px; box-shadow:0 12px 60px #0002 }
+#notices::backdrop { background:#0003 }
+#notices pre { text-align:left; max-height:55vh; overflow:auto; white-space:pre-wrap; user-select:text; font:14px/1.5 var(--mono); padding:12px }
 #hints { left:50%; transform:translateX(-50%); gap:clamp(12px,1.55vw,22px); white-space:nowrap; z-index:2 }
 #hints button { opacity:.76; padding:6px 0 }
 #hints button:hover,#status:hover { opacity:1 }

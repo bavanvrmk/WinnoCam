@@ -4,7 +4,7 @@
 
 Made with ❤️ by [bavanvrmk](https://github.com/bavanvrmk) · Windows port of [nocamera](https://github.com/os6/nocamera) by Cody Collier
 
-[Download for Windows x64](https://github.com/bavanvrmk/WinnoCam/releases/latest/download/WinnoCam-windows-x64.zip) · [Release notes](https://github.com/bavanvrmk/WinnoCam/releases/latest) · [Report an issue](https://github.com/bavanvrmk/WinnoCam/issues)
+[Download WinnoCam.exe for Windows x64](https://github.com/bavanvrmk/WinnoCam/releases/latest/download/WinnoCam.exe) · [Release notes](https://github.com/bavanvrmk/WinnoCam/releases/latest) · [Report an issue](https://github.com/bavanvrmk/WinnoCam/issues)
 
 ![WinnoCam showing the webcam, screen and image options on a PC without a light sensor](https://raw.githubusercontent.com/bavanvrmk/WinnoCam/main/docs/start.png)
 
@@ -12,11 +12,12 @@ WinnoCam opens full screen on the primary display with the camera off. It can us
 
 ## Run
 
-1. Download **WinnoCam-windows-x64.zip** from [Releases](https://github.com/bavanvrmk/WinnoCam/releases/latest).
-2. Extract the ZIP into one folder. Keep the three DLLs beside **WinnoCam.exe**.
-3. Open **WinnoCam.exe** and press **P** to try the desktop picker. Click a pixel to copy its color.
+1. Download [**WinnoCam.exe**](https://github.com/bavanvrmk/WinnoCam/releases/latest/download/WinnoCam.exe) and open it. The app ships as one file with all three SDK libraries embedded.
+2. Press **P** to try the desktop picker. Click a pixel to copy its color.
 
 The portable build is unsigned. It runs as a regular user on Windows 10/11 x64 with .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+You can move the EXE by itself, including to a USB drive. WinnoCam loads the two managed WebView2 libraries from memory and automatically caches the native loader under `%LOCALAPPDATA%\WinnoCam\Loader`. It verifies the loader against the embedded copy on startup. The EXE’s folder stays unchanged. Settings and the WebView2 profile stay on each PC.
 
 Every successful pick fills the screen and copies the value. Press **D** to browse this session’s colors and **Esc** to go back or quit.
 
@@ -71,18 +72,19 @@ From PowerShell in the repository root, run the following commands.
 
 ```powershell
 .\build.ps1
+.\tests\portable.ps1
 node --test tests/color.test.js
 .\tests\smoke.ps1
 ```
 
-Build on Windows 11 x64 using the system .NET Framework C# compiler. The first build downloads the pinned WebView2 SDK from NuGet, verifies its SHA-256 checksum and caches it under `.build`. The output is `dist\WinnoCam.exe` and the distributable zip. Node.js 20 or newer is only used for the color tests.
+Build on Windows 11 x64 using the system .NET Framework C# compiler. The first build downloads the pinned WebView2 SDK from NuGet, verifies its SHA-256 checksum and caches it under `.build`. The only distribution file is `dist\WinnoCam.exe`. Node.js 20 or newer is only used for the color tests.
 
-The separate smoke build uses a test profile, a generated desktop fixture, a synthetic video stream and simulated light readings. It skips clipboard writes and saves UI previews in `.build\test`. These tests cannot establish physical color accuracy.
+The portability test copies the release EXE into an empty temporary folder. It runs `WinnoCam.exe --check` twice and checks that the UI loads without creating adjacent files. The separate smoke build uses a test profile, a generated desktop fixture, a synthetic video stream and simulated light readings. It skips clipboard writes and saves UI previews in `.build\portable-test`. These tests cannot establish physical color accuracy.
 
 ## Credits and license
 
 - **[Cody Collier](https://x.com/codycollier)** created [nocamera for macOS](https://github.com/os6/nocamera). The design, scan sequence, light shader, color conversions and synthesized sounds were adapted from [the original Swift source](https://github.com/os6/nocamera/blob/8ba735699183468fe8ce8e969a29dd7aa392cb52/nocamera.swift).
 - **[bavanvrmk](https://github.com/bavanvrmk)** made the Windows port, including the WinRT sensor integration, WebGL rendering, optional webcam sampling, desktop magnifier, image picker and visual matching controls.
-- **Microsoft** provides the [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3650.58). The Windows download includes its license and third-party notices.
+- **Microsoft** provides the [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3650.58). Open **How it works → Licenses** to read the embedded MIT license, WebView2 license and third-party notices.
 
 WinnoCam is distributed under the [MIT license](https://github.com/bavanvrmk/WinnoCam/blob/main/LICENSE), with the original copyright notice preserved.

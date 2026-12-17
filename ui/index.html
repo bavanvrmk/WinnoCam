@@ -56,7 +56,7 @@
  </div>
  <p id="method"></p>
  <button class="pill" id="return"><kbd>esc</kbd>Back to measuring</button>
- <button id="original" title="Original project on GitHub">Based on nocamera by Cody Collier</button>
+ <div id="credits"><button id="original" title="Original project on GitHub">Based on nocamera by Cody Collier</button> · <button id="licenses">Licenses</button></div>
  </div>
 </section>
 <section class="page" id="photo" hidden>
@@ -79,6 +79,11 @@
   </div>
  </div>
 </section>
+<dialog id="notices" aria-labelledby="noticesTitle">
+ <h2 id="noticesTitle">Licenses</h2>
+ <pre tabindex="0"></pre>
+ <form method="dialog"><button class="pill" autofocus>Close</button></form>
+</dialog>
 <output id="toast" role="status"></output>
 <input hidden type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif,image/avif" id="file">
 <script src="color.js"></script>

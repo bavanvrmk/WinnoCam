@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyCompany("bavanvrmk")]
 [assembly: AssemblyProduct("WinnoCam")]
 [assembly: AssemblyCopyright("Windows port © 2026 bavanvrmk. Based on nocamera © 2026 Cody Collier.")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 sealed partial class MainWindow : Form
 {
@@ -27,22 +27,25 @@ sealed partial class MainWindow : Form
     DateTime cameraUntil;
     CoreWebView2 Web { get { return view.CoreWebView2; } }
 
-    [STAThread]
-    static void Main()
-    {
-        Application.EnableVisualStyles();
-        Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new MainWindow());
-    }
+    readonly bool checkOnly;
 
-    MainWindow()
+    internal MainWindow(bool check)
     {
+        checkOnly = check;
         Text = "WinnoCam";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor = Color.White;
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.Manual;
         Bounds = Screen.PrimaryScreen.Bounds;
+        if (checkOnly) {
+            Environment.ExitCode = 1;
+            ShowInTaskbar = false;
+            Opacity = 0;
+            timer.Interval = 20000;
+            timer.Tick += delegate { Close(); };
+            timer.Start();
+        }
 #if TEST
         Bounds = new Rectangle(-5000, 0, 1440, 900);
 #endif
@@ -88,7 +91,8 @@ sealed partial class MainWindow : Form
                 if (uri.Scheme == "blob" || uri.Scheme == "data") return;
                 var file = uri.AbsolutePath.TrimStart('/');
                 if (file == "") file = "index.html";
-                var stream = uri.Host == "winnocam.invalid" ? Assembly.GetExecutingAssembly().GetManifestResourceStream(file) : null;
+                bool asset = file == "index.html" || file.EndsWith(".js") || file.EndsWith(".css");
+                var stream = uri.Host == "winnocam.invalid" && asset ? Assembly.GetExecutingAssembly().GetManifestResourceStream(file) : null;
                 var mime = file.EndsWith(".js") ? "text/javascript" : file.EndsWith(".css") ? "text/css" :
                     file.EndsWith(".svg") ? "image/svg+xml" : "text/html";
                 e.Response = stream == null ? env.CreateWebResourceResponse(null, 404, "Missing", "") :
@@ -99,14 +103,14 @@ sealed partial class MainWindow : Form
             await Web.AddScriptToExecuteOnDocumentCreatedAsync("window.addEventListener('error',e=>chrome.webview.postMessage('error:'+e.message+' '+e.filename+' '+e.lineno))");
 #endif
             Web.NavigationCompleted += (s, e) => {
-                if (e.IsSuccess) view.Focus();
+                if (e.IsSuccess && !checkOnly) view.Focus();
             };
             Web.Navigate(Origin);
         } catch (Exception ex) {
 #if TEST
             TestFailure(ex);
 #else
-            MessageBox.Show("WinnoCam needs the Microsoft Edge WebView2 Runtime.\n\n" + ex.Message, Text);
+            if (!checkOnly) MessageBox.Show("WinnoCam needs the Microsoft Edge WebView2 Runtime.\n\n" + ex.Message, Text);
             Close();
 #endif
         }
@@ -125,6 +129,11 @@ sealed partial class MainWindow : Form
             case "ready":
                 if (ready) return;
                 ready = true;
+                if (checkOnly) {
+                    Environment.ExitCode = 0;
+                    BeginInvoke(new Action(Close));
+                    return;
+                }
                 sensor = new Sensor();
                 Send(new { type = "ready", sensor = sensor.Available, interval = sensor.Interval });
                 timer.Tick += delegate {
@@ -145,6 +154,7 @@ sealed partial class MainWindow : Form
             case "pick": if (!picking) await PickDesktop(); break;
             case "home": OpenLink("https://github.com/bavanvrmk/WinnoCam"); break;
             case "about": OpenLink("https://github.com/os6/nocamera"); break;
+            case "licenses": Send(new { type = "licenses", text = Portable.Notices() }); break;
             case "follow": OpenLink("https://x.com/codycollier"); break;
             case "quit": Close(); break;
             default:

@@ -32,6 +32,7 @@ sealed partial class MainWindow
             timer.Stop();
             await Check("meter.unavailable(); focused=true;render();!!document.querySelector('h1').textContent");
             await Check("document.querySelector('#site').innerText==='Made with ❤️ by bavanvrmk' && document.querySelector('#original').textContent.includes('Cody Collier')");
+            await Check("const boundsOf = id => document.querySelector(id).getBoundingClientRect(); document.querySelector('#upstream').innerText==='Based on nocamera by Cody Collier' && boundsOf('#upstream').top > boundsOf('#site').bottom && boundsOf('#upstream').bottom < innerHeight");
             await SavePreview("start");
             await Check("Sound.on=false;document.querySelector('#help').click();overlay==='how'");
             await SavePreview("how");
@@ -46,6 +47,7 @@ sealed partial class MainWindow
             await Task.Delay(950);
             await Check("chip.hex==='#D42E3F' && document.querySelector('#toast').textContent.includes('#D42E3F')");
             await SavePreview("result");
+            await Check("boundsOf('#result').bottom < boundsOf('#credit').top");
             await Check("frames>5");
             await Check("commands.format();display(chip)==='rgb 212 46 63'");
             await Check("commands.format();display(chip).startsWith('oklch(')");

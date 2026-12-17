@@ -32,9 +32,11 @@ video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1) }
 #status.active { opacity:1; font-weight:bold }
 #status.active:before { content:""; display:inline-block; background:#eb3f38; width:7px; height:7px; border-radius:50%; margin-right:8px }
 #credit,#hints { display:flex; align-items:center; position:fixed; bottom:var(--bottom); height:26px; font-size:13px }
-#credit { left:var(--edge); white-space:nowrap }
-#site strong { font-weight:600 }
-#site:hover strong,#credits button:hover { text-decoration:underline }
+#credit { left:var(--edge); white-space:nowrap; flex-direction:column; align-items:flex-start; height:auto; gap:3px }
+#credit strong { font-weight:600 }
+#upstream { font-size:12px; opacity:.78 }
+#upstream:hover { opacity:1 }
+#credit button:hover strong,#credits button:hover { text-decoration:underline }
 #credits { margin:2vh auto 0; font-size:13px; color:#666 }
 #notices { width:min(740px,92vw); padding:26px; text-align:center; border:none; border-radius:18px; box-shadow:0 12px 60px #0002 }
 #notices::backdrop { background:#0003 }
@@ -94,12 +96,13 @@ article small { display:block; margin:2vh 0 7px }
 @keyframes appear { from { opacity:0 } to { opacity:1 } }
 @media(max-width:1250px) { #hints { left:auto; right:var(--edge); transform:none } }
 @media(max-width:1040px) { #sound { display:none } }
-@media(max-width:900px) { #credit {bottom:calc(var(--bottom) + 29px)} #hints {font-size:12px} #result {bottom:calc(var(--bottom) + 65px)} }
+@media(max-width:900px) { #credit {bottom:calc(var(--bottom) + 32px)} #hints {font-size:12px} }
 @media(max-height:720px) {
  #prompt { top:49% } #detail { margin-top:12px } #arrow { top:-41px }
- #result { bottom:calc(var(--bottom) + 42px) }
+ #result { bottom:calc(var(--bottom) + 52px) }
  #source:before {height:3vh} #tiles {margin:3vh auto} #guide {bottom:9%}
 }
+@media(max-width:900px) { #result {bottom:calc(var(--bottom) + 82px)} }
 @media(max-width:680px) {
  #format {display:none}
  #hints { width:100%; justify-content:center; right:0 }

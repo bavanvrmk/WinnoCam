@@ -301,7 +301,7 @@ const commands={
   help:()=>page('how'),colors:()=>page('deck'),return:closePage,cancel:closePage,
   format:()=>{fmt=(fmt+1)%3;render();const p=overlay?picks[selected]:chip;if(p) copy(p);else toast(['Hex','RGB','OKLCH'][fmt]+' selected')},
   sound:()=>{Sound.on=!Sound.on;Sound.play('tick');render()},
-  site:()=>bridge('home'),original:()=>bridge('about'),licenses:()=>bridge('licenses'),
+  site:()=>bridge('home'),upstream:()=>bridge('about'),original:()=>bridge('about'),licenses:()=>bridge('licenses'),
   eye:()=>{page('match');matchColor();sliders[0].focus()},
   discard:closePage,useMatch:()=>reveal(matchColor(),'eye'),
   status:()=>meter.stream?camera():page('how'),value:()=>copy(chip)

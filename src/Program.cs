@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyCompany("bavanvrmk")]
 [assembly: AssemblyProduct("WinnoCam")]
 [assembly: AssemblyCopyright("Windows port © 2026 bavanvrmk. Based on nocamera © 2026 Cody Collier.")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 
 sealed partial class MainWindow : Form
 {

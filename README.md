@@ -2,7 +2,8 @@
 
 **Pick a color from your desktop, an image, or an object in front of you.** WinnoCam fills the screen with the color and copies its value as HEX, RGB, or OKLCH.
 
-Made with ❤️ by [bavanvrmk](https://github.com/bavanvrmk) · Windows port of [nocamera](https://github.com/os6/nocamera) by Cody Collier
+Made with ❤️ by [bavanvrmk](https://github.com/bavanvrmk)<br>
+Based on [nocamera](https://github.com/os6/nocamera) by [Cody Collier](https://x.com/codycollier)
 
 [Download WinnoCam.exe for Windows x64](https://github.com/bavanvrmk/WinnoCam/releases/latest/download/WinnoCam.exe) · [Release notes](https://github.com/bavanvrmk/WinnoCam/releases/latest) · [Report an issue](https://github.com/bavanvrmk/WinnoCam/issues)
 
@@ -62,7 +63,7 @@ Every successful pick fills the screen and copies the value. Press **D** to brow
 
 The camera starts only after you choose it. It stops when you finish a scan, change inputs, open another view, switch apps or leave the preview idle for a minute. WinnoCam does not request microphone access. Camera frames, desktop snapshots and opened images are processed in memory. The app does not save or upload them. Copied values go to the Windows clipboard. Color history is in memory for the session. WebView2 profile data and white references live under `%LOCALAPPDATA%\WinnoCam`.
 
-The footer opens this repository. The credit in **How it works** links to the original project, and **F** opens Cody Collier’s profile on X.
+The two footer credits link to WinnoCam and the original nocamera project. Press **F** to open Cody Collier’s profile on X.
 
 The C# host embeds the UI, uses a native magnifying desktop picker and polls WinRT for new sensor samples. The WebGL 2 shader adapts the original light field and 1.25-second color reveal to SDR. The no-sensor page adds a soft spectrum to keep the glow visible on white. The scan checks for movement and missing samples. Mac-specific HDR control, accelerometer readings and trackpad haptics are omitted.
 
